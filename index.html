@@ -111,6 +111,23 @@ dd{margin:0;color:var(--sub)}
 footer{padding:40px 0;font-size:14px;color:var(--sub);text-align:center}
 footer .brand{justify-content:center;margin-bottom:8px;color:var(--ink)}
 
+.flow{list-style:none;padding:0!important;margin:8px 0 20px!important;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.flow li{position:relative;margin:0;padding:14px 12px 16px;border-radius:18px;text-align:center;font-size:14px;line-height:1.6;background:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.06));border:1px solid var(--line);border-top:5px solid var(--lav)}
+.flow li:nth-child(2){border-top-color:var(--sky)}
+.flow li:nth-child(3){border-top-color:var(--pink)}
+.flow li:nth-child(4){border-top-color:var(--lav)}
+.flow li:not(:last-child)::after{content:"▶";position:absolute;right:-13px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--pink);z-index:1}
+.flow .where{display:block;font-size:12px;color:var(--sub);margin-bottom:2px}
+.flow b{display:block;font-size:15px}
+.flow small{display:block;margin-top:4px;font-size:12.5px;color:var(--sub)}
+.tbl{overflow-x:auto;margin:8px 0 8px}
+.tbl table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6}
+.tbl th,.tbl td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
+.tbl thead th{font-size:13px;color:var(--sub);font-weight:500}
+.tbl tbody th{font-weight:700}
+.tbl .y{font-weight:700;color:light-dark(#6A4FC4,#CDBBFF)}
+.tbl .n{color:var(--sub)}
+.note-s{font-size:13px;color:var(--sub);margin:0 0 16px}
 .fade{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
 .fade.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}.sun{animation:none}html{scroll-behavior:auto}}
@@ -121,6 +138,10 @@ footer .brand{justify-content:center;margin-bottom:8px;color:var(--ink)}
   .work{grid-template-columns:minmax(0,1fr)}
   dl div{grid-template-columns:minmax(0,1fr);gap:2px}
   article{border-radius:22px}
+  .tbl th,.tbl td{padding:8px 5px;font-size:13px}
+  .tbl thead th{font-size:12px}
+  .flow{grid-template-columns:minmax(0,1fr);gap:20px}
+  .flow li:not(:last-child)::after{content:"▼";right:auto;left:50%;top:auto;bottom:-17px;transform:translateX(-50%)}
   nav a{padding:10px 8px;font-size:13px}
 }
 </style>
@@ -137,6 +158,7 @@ footer .brand{justify-content:center;margin-bottom:8px;color:var(--ink)}
       <a href="#honest">公開の考え方</a>
       <a href="#work">作品</a>
       <a href="#road">これから</a>
+      <a href="#publish">公開の記録</a>
       <a href="#words">用語</a>
     </nav>
   </div>
@@ -283,12 +305,73 @@ footer .brand{justify-content:center;margin-bottom:8px;color:var(--ink)}
       <article id="road" class="fade">
         <p class="meta">ノート 6</p>
         <h2>これからやること</h2>
-        <p>このサイトを、実際に検索で見つけてもらえるところまで育てるのが目標です。</p>
+        <p>目標だった「公開して、検索で見つけてもらえるところまで」は進みました。これからは、ノートを増やしてサイトを育てていきます。</p>
         <ul class="road" id="road-list"></ul>
       </article>
 
-      <article id="words" class="fade">
+      <article id="publish" class="fade">
         <p class="meta">ノート 7</p>
+        <h2>公開してから検索に出るまで</h2>
+        <p>このサイトを GitHub Pages で公開して、Googleの検索で見つけてもらうまでにやったことの記録です。順番と、つまずいたところを残しておきます。</p>
+
+        <h3>全体の流れ</h3>
+        <ol class="flow">
+          <li><span class="where">自分のパソコン</span><b>① 記録する</b><small>commit<br>手元にセーブする</small></li>
+          <li><span class="where">インターネット上</span><b>② 送る</b><small>push<br>GitHubに届ける</small></li>
+          <li><span class="where">GitHub Pages</span><b>③ 公開される</b><small>URLで誰でも<br>見られる</small></li>
+          <li><span class="where">Google</span><b>④ 読みに来る</b><small>登録されると<br>検索に出る</small></li>
+        </ol>
+        <p>大事なのは、<b>手元のフォルダに入っているだけでは、インターネットには何も出ていない</b>ということです。①から③までを順番に進めて、はじめて他の人が見られるようになります。④は、Googleが決めるので、こちらでは待つことしかできません。</p>
+
+        <h3>やったこと（順番）</h3>
+        <ul class="road">
+          <li><span class="st done">済み</span><span><b>GitHubにリポジトリを作る</b><span>名前は hmn-note。公開（Public）で作成</span></span></li>
+          <li><span class="st done">済み</span><span><b>手元にコピー（clone）して、ファイルを入れる</b><span>作業用のフォルダができる</span></span></li>
+          <li><span class="st done">済み</span><span><b>commit して、push する</b><span>手元の記録をGitHubに送る</span></span></li>
+          <li><span class="st done">済み</span><span><b>GitHub Pagesを有効にする</b><span>Settings → Pages で main ブランチ / (root) を選ぶ</span></span></li>
+          <li><span class="st done">済み</span><span><b>サーチコンソールで所有確認をする</b><span>確認用のHTMLファイルを置いて、もう一度 push</span></span></li>
+          <li><span class="st done">済み</span><span><b>URL検査で、インデックス登録をリクエストする</b><span>「URL は Google に登録されています」と表示された</span></span></li>
+        </ul>
+
+        <h3>つまずいたところ：置いたはずなのに「見つからない」</h3>
+        <p>所有確認では、Googleが用意した確認用のファイルを、サイトに置く必要があります。最初は、次のエラーが出ました。</p>
+        <div class="box"><p>所有権を証明できませんでした。理由：所定の場所で確認ファイルが見つかりませんでした。</p></div>
+        <p>ファイルは手元のフォルダに入れていました。それでも見つからなかったのは、<b>GitHubにまだ届いていなかった</b>からです。そのあとも、commit までで push を忘れていて、公開URLは「404（見つからない）」のままでした。状態を整理すると、こうなります。</p>
+        <div class="tbl">
+          <table>
+            <thead><tr><th scope="col">段階</th><th scope="col">手元の記録（commit）</th><th scope="col">GitHub</th><th scope="col">公開URL</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">① フォルダに入れただけ</th><td class="n">✕ まだ</td><td class="n">✕ ない</td><td class="n">✕ 404</td></tr>
+              <tr><th scope="row">② commit まで</th><td class="y">○ ある</td><td class="n">✕ ない</td><td class="n">✕ 404</td></tr>
+              <tr><th scope="row">③ push まで</th><td class="y">○ ある</td><td class="y">○ ある</td><td class="y">○ 見える</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note-s">※ push のあと、表示されるまで数分かかることがあります。</p>
+        <p>「入れた」「記録した」だけでは足りず、<b>push まで終えて、はじめて公開URLに出る</b>。これが、今回いちばん勉強になったところです。</p>
+
+        <h3>使ったコマンド</h3>
+        <div class="codebox"><button class="copy" type="button">コピー</button><pre><code>git add ファイル名       # 記録に入れる
+git commit -m "説明"     # 手元に記録する
+git push                 # GitHubに送る
+git status -sb           # 送り忘れの確認</code></pre></div>
+        <p><code>git status -sb</code> の結果に <code>[ahead 1]</code> と出たら、GitHubにまだ送っていない記録が1件ある、という意味です。</p>
+
+        <h3>うまくいったかの確かめ方</h3>
+        <ul>
+          <li>公開URLをブラウザで開いて、表示されるか見る</li>
+          <li>サーチコンソールの「URL検査」で、「URL は Google に登録されています」と出るか見る</li>
+          <li>Googleで <code>site:allokdev.github.io/hmn-note</code> と検索して、このサイトが出るか見る</li>
+        </ul>
+        <p>このサイトでは、上の3つを確認できました。</p>
+
+        <h3>まだ分かっていないこと</h3>
+        <p>検索での順位や、新しいノートが読み取られるまでの日数は、まだ分かりません。Googleは順位の決め方を公開していないので、このサイトでも、これから様子を見ていきます。</p>
+        <div class="box"><p>確認用のファイルは、<b>確認が終わっても消さない</b>でください。消すと、所有確認が外れると、サーチコンソールの画面にも書かれています。</p></div>
+      </article>
+
+      <article id="words" class="fade">
+        <p class="meta">ノート 8</p>
         <h2>用語メモ</h2>
         <p>作っている途中で出てきた言葉を、自分なりの言葉でまとめています。</p>
         <dl id="glossary"></dl>
@@ -311,7 +394,8 @@ footer .brand{justify-content:center;margin-bottom:8px;color:var(--ink)}
     ['theme','「夜明けの空」テーマの作り方','背景グラデーションのCSS'],
     ['honest','架空の会社サイトを公開しなかった理由','誤解を生まないために'],
     ['work','作品：デザイン練習','会社サイトの構成を練習'],
-    ['road','これからやること','公開して検索に出るまで']
+    ['road','これからやること','ノートを増やして育てる'],
+    ['publish','公開してから検索に出るまで','やったことと、つまずいた点']
   ];
   document.getElementById('toc').innerHTML=toc.map((t,i)=>`<a href="#${t[0]}"><i>Note ${i+1}</i><b>${t[1]}</b><span>${t[2]}</span></a>`).join('');
 
@@ -321,10 +405,10 @@ footer .brand{justify-content:center;margin-bottom:8px;color:var(--ink)}
   const road=[
     ['done','済み','テーマと配色を決める','ロゴの色から「夜明けの空」に決定'],
     ['done','済み','デザインの練習をする','架空の会社サイトで構成を練習'],
-    ['now','いまここ','練習帳サイトを作る','このページ'],
-    ['next','これから','GitHub Pagesで公開する','無料でサイトをインターネットに置く'],
-    ['next','これから','Googleサーチコンソールに登録','サイトの存在をGoogleに知らせる'],
-    ['next','これから','ノートを増やす','作るたびに記事を足していく']
+    ['done','済み','練習帳サイトを作る','ロゴの色と「夜明けの空」で完成'],
+    ['done','済み','GitHub Pagesで公開する','無料でサイトをインターネットに置く'],
+    ['done','済み','Googleサーチコンソールに登録','所有確認とインデックス登録のリクエストが済み'],
+    ['now','いまここ','ノートを増やす','作るたびに記事を足していく']
   ];
   document.getElementById('road-list').innerHTML=road.map(r=>`<li><span class="st ${r[0]}">${r[1]}</span><span><b>${r[2]}</b><span>${r[3]}</span></span></li>`).join('');
 
@@ -335,7 +419,11 @@ footer .brand{justify-content:center;margin-bottom:8px;color:var(--ink)}
     ['Git','ファイルの変更の履歴を残す道具。前の状態に戻すこともできる。'],
     ['GitHub','Gitで管理しているファイルを、インターネット上に置いておけるサービス。'],
     ['GitHub Pages','GitHubに置いたHTMLを、そのままWebサイトとして無料で公開できる機能。'],
-    ['サーチコンソール','Googleの無料ツール。自分のサイトが検索にどう出ているかを確認できる。']
+    ['サーチコンソール','Googleの無料ツール。自分のサイトが検索にどう出ているかを確認できる。'],
+    ['リポジトリ','ファイルと、その変更の履歴を入れておく場所。フォルダのようなもの。'],
+    ['commit','いまの状態を、手元に記録すること。セーブポイントのようなもの。'],
+    ['push','手元の記録を、GitHubに送ること。送るまで、公開URLには出ない。'],
+    ['インデックス登録','Googleがページを読み取って、検索結果の候補として記録すること。']
   ];
   document.getElementById('glossary').innerHTML=words.map(w=>`<div><dt>${w[0]}</dt><dd>${w[1]}</dd></div>`).join('');
 
